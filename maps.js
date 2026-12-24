@@ -210,6 +210,7 @@ async function getTuners() {
         console.error('Error fetching tuners:', error);
     }
     populateTunerList(tunersOnline);
+    if (window.LocationFilter) LocationFilter.init(tunersOnline);
     loader.fadeTo(400, 0.4); // receivers done, countries still streaming
 }
 
@@ -279,7 +280,6 @@ function populateTunerList(tunersOnline) {
     $('.status1-count-dash').text(countStatus1);
     $('.status2-count-dash').text(countStatus2);
     $('.status-total-count-dash').text(countStatus0 + countStatus1 + countStatus2);
-    if (window.LocationFilter) LocationFilter.init(tunersOnline);
 }
 
 function onTunerClick(index) {
